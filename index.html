@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProximityPitch | Hyper-Local Prospecting Engine</title>
+    <meta name="description" content="Automated hyper-local sponsorship acquisition for student creators.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i data-lucide="radar" class="logo-icon"></i>
+                <span>ProximityPitch</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#pricing" class="btn btn-primary btn-sm">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-container animate-on-scroll">
+                <div class="badge">
+                    <i data-lucide="sparkles" class="badge-icon"></i>
+                    <span>Built for Campus Micro-Influencers</span>
+                </div>
+                <h1 class="hero-title">Automated <span class="text-gradient">Hyper-Local</span><br>Sponsorship Acquisition</h1>
+                <p class="hero-subtitle">The administrative bottleneck is over. ProximityPitch finds local commercial leads and generates contextual AI pitches so you can close brand deals effortlessly.</p>
+                <div class="hero-cta">
+                    <a href="#pricing" class="btn btn-primary">Start Prospecting Free</a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i data-lucide="play-circle"></i> View Features
+                    </a>
+                </div>
+                
+                <div class="hero-dashboard-mockup">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup-url">app.proximitypitch.com</div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-sidebar">
+                            <div class="mockup-item active"><i data-lucide="map"></i> Lead Radar</div>
+                            <div class="mockup-item"><i data-lucide="pen-tool"></i> Pitch Editor</div>
+                            <div class="mockup-item"><i data-lucide="message-square"></i> Outreach</div>
+                        </div>
+                        <div class="mockup-content">
+                            <!-- Map View -->
+                            <div class="mockup-view active-view" id="mockup-map-view">
+                                <div class="mockup-map">
+                                    <div class="map-pin pin-1" id="pin-third-wave">
+                                        <i data-lucide="map-pin"></i> Third Wave Coffee
+                                        <div class="click-hint">Click me!</div>
+                                    </div>
+                                    <div class="map-pin pin-2"><i data-lucide="map-pin"></i> Blue Tokai</div>
+                                    <div class="radar-sweep"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Pitch Editor View -->
+                            <div class="mockup-view" id="mockup-pitch-view">
+                                <div class="pitch-layout">
+                                    <div class="pitch-sidebar">
+                                        <div class="business-card">
+                                            <div class="business-header">
+                                                <h5>Third Wave Coffee</h5>
+                                                <span class="match-badge">94% Match</span>
+                                            </div>
+                                            <div class="business-meta"><i data-lucide="map-pin"></i> Koramangala</div>
+                                            <div class="business-stats">
+                                                <div class="stat-box">
+                                                    <div class="stat-label">CATEGORY</div>
+                                                    <div class="stat-value">Cafe</div>
+                                                </div>
+                                                <div class="stat-box">
+                                                    <div class="stat-label">BUDGET</div>
+                                                    <div class="stat-value">₹3k-5k</div>
+                                                </div>
+                                            </div>
+                                            <div class="context-hooks">
+                                                <div class="hook-label">AI CONTEXT HOOKS</div>
+                                                <div class="hook-item"><i data-lucide="check"></i> New Matcha menu.</div>
+                                                <div class="hook-item"><i data-lucide="check"></i> Student footfall.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pitch-main">
+                                        <div class="ai-header" id="ai-header-text">
+                                            <i data-lucide="zap" class="ai-icon"></i> Groq AI Synthesizing...
+                                        </div>
+                                        <div class="pitch-body">
+                                            <div id="generating-state" class="generating-state">
+                                                <div class="skeleton-line full"></div>
+                                                <div class="skeleton-line full"></div>
+                                                <div class="skeleton-line half"></div><br>
+                                                <div class="skeleton-line full"></div>
+                                                <div class="skeleton-line three-quarter"></div>
+                                            </div>
+                                            <div id="generated-pitch" class="generated-pitch hidden">
+                                                <p>Hi team at Third Wave Coffee!</p>
+                                                <p>I'm Ashmith, a campus creator here in Bengaluru. Loved the new Matcha menu!</p>
+                                                <p>Since your Koramangala outlet gets a massive student crowd, I'd love to shoot a dedicated Instagram Reel reviewing the vibe.</p>
+                                                <p>My standard rate is ₹3,000 + a barter meal during the shoot. Open to collaborating this week?</p>
+                                                <p>Best,<br>Ashmith</p>
+                                            </div>
+                                        </div>
+                                        <div class="pitch-actions hidden" id="pitch-actions">
+                                            <button class="btn btn-secondary btn-sm"><i data-lucide="copy"></i> Copy</button>
+                                            <button class="btn btn-primary btn-sm btn-whatsapp"><i data-lucide="message-circle"></i> Send</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">The Hyper-Local <span class="text-gradient">Prospecting Engine</span></h2>
+                    <p class="section-subtitle">Everything you need to turn your campus leverage into consistent revenue.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="map-pin" class="feature-icon"></i>
+                        </div>
+                        <h3>Geospatial Prospecting</h3>
+                        <p>Aggregates business lead data and contact info exclusively via Yelp Fusion API, rendered visually on a heatmap.</p>
+                    </div>
+                    <div class="feature-card glass-card animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="brain-circuit" class="feature-icon"></i>
+                        </div>
+                        <h3>Contextual AI Synthesis</h3>
+                        <p>Produces custom, pitch-specific content based on your niche and the business's industry using Groq LLM APIs.</p>
+                    </div>
+                    <div class="feature-card glass-card animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="shield-check" class="feature-icon"></i>
+                        </div>
+                        <h3>Account-Safe Outreach</h3>
+                        <p>Utilizes native deep-linking to initiate outbound communication via WhatsApp/Instagram without violating Terms of Service.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">How It <span class="text-gradient">Works</span></h2>
+                    <p class="section-subtitle">A streamlined user flow from onboarding to closed deal.</p>
+                </div>
+
+                <div class="steps-container">
+                    <div class="step-line"></div>
+                    <div class="step animate-on-scroll">
+                        <div class="step-number">01</div>
+                        <div class="step-content glass-card">
+                            <h4>Onboarding</h4>
+                            <p>Define your niche, geographic operational area, and base service rates.</p>
+                        </div>
+                    </div>
+                    <div class="step animate-on-scroll">
+                        <div class="step-number">02</div>
+                        <div class="step-content glass-card">
+                            <h4>Lead Identification</h4>
+                            <p>The system queries geographic databases to populate a list of viable local commercial leads.</p>
+                        </div>
+                    </div>
+                    <div class="step animate-on-scroll">
+                        <div class="step-number">03</div>
+                        <div class="step-content glass-card">
+                            <h4>Pitch Synthesis</h4>
+                            <p>The AI engine analyzes the business profile and generates a hyper-personalized outreach draft.</p>
+                        </div>
+                    </div>
+                    <div class="step animate-on-scroll">
+                        <div class="step-number">04</div>
+                        <div class="step-content glass-card">
+                            <h4>Outreach Execution</h4>
+                            <p>Initiate contact via 1-click WhatsApp/Instagram deep-linking securely.</p>
+                        </div>
+                    </div>
+                    <div class="step animate-on-scroll">
+                        <div class="step-number">05</div>
+                        <div class="step-content glass-card">
+                            <h4>Conversion</h4>
+                            <p>Business replies; the system tracks the lead status and stores deal terms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Freemium <span class="text-gradient">Pricing</span></h2>
+                    <p class="section-subtitle">Incentivizing high-volume usage and recurring value realization.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card glass-card animate-on-scroll">
+                        <div class="pricing-header">
+                            <h3>Hustler Plan</h3>
+                            <div class="price">₹0<span>/month</span></div>
+                            <p class="price-desc">Perfect for testing the waters.</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check" class="text-green"></i> 10 local lead discoveries</li>
+                            <li><i data-lucide="check" class="text-green"></i> 3 AI-personalized pitch generations</li>
+                            <li><i data-lucide="x" class="text-muted"></i> Manual copy-paste outreach</li>
+                            <li><i data-lucide="x" class="text-muted"></i> AI Auto-Negotiator</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary btn-full">Start Free</a>
+                    </div>
+                    
+                    <div class="pricing-card glass-card popular animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="popular-badge">Recommended</div>
+                        <div class="pricing-header">
+                            <h3>Pro Creator Plan</h3>
+                            <div class="price">₹499<span>/month</span></div>
+                            <p class="price-desc">Cost-justified by a single brand deal.</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check" class="text-green"></i> Unlimited lead discovery</li>
+                            <li><i data-lucide="check" class="text-green"></i> Unlimited AI pitches</li>
+                            <li><i data-lucide="check" class="text-green"></i> Automated 1-click deep-link outreach</li>
+                            <li><i data-lucide="check" class="text-green"></i> AI Auto-Negotiator (handle inbound)</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary btn-full">Upgrade to Pro</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i data-lucide="radar" class="logo-icon"></i>
+                    <span>ProximityPitch</span>
+                </div>
+                <p>Monetize the untapped local sponsorship market for university-based content creators.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#">Login</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 ProximityPitch. Built for AI SaaS Builder Challenge.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
